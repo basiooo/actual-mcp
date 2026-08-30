@@ -17,7 +17,7 @@ export class BalanceHistoryDataFetcher {
     const accounts = await fetchAllAccounts();
     const account = accounts.find((a) => a.id === accountId);
 
-    let transactions: Transaction[] = [];
+    let transactions: Transaction[];
     if (accountId && account) {
       transactions = await fetchTransactionsForAccount(accountId, start, end);
       account.balance = await api.getAccountBalance(accountId, new Date('2099-01-01'));

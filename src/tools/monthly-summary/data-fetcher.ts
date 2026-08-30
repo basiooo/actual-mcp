@@ -20,7 +20,7 @@ export class MonthlySummaryDataFetcher {
     const accounts = await fetchAllAccounts();
     const categories = await fetchAllCategories();
 
-    let transactions: Transaction[] = [];
+    let transactions: Transaction[];
     if (accountId) {
       transactions = await fetchTransactionsForAccount(accountId, start, end);
     } else {

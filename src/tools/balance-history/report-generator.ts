@@ -27,11 +27,9 @@ export class BalanceHistoryReportGenerator {
       const monthName: string = new Date(month.year, month.month - 1, 1).toLocaleString('default', { month: 'long' });
       const balance: string = formatAmount(month.balance);
 
-      let change = '';
-
       const changeFormatted: string = formatAmount(month.change);
       const direction: string = month.change! > 0 ? '↑' : month.change! < 0 ? '↓' : '';
-      change = `${direction} ${changeFormatted}`;
+      const change = `${direction} ${changeFormatted}`;
 
       if (account) {
         markdown += `| ${monthName} ${month.year} | ${balance} | ${change} | ${month.transactions} |\n`;
